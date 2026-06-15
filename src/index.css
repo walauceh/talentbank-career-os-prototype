@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Futuristic Red & White Theme with Yellow/Green accents */
+    --bg-app: linear-gradient(135deg, #fbfbfe 0%, #eff1f5 100%);
+    --bg-card: rgba(255, 255, 255, 0.7);
+    --bg-card-sub: rgba(243, 244, 246, 0.85); /* Light gray sub-cards */
+    --border-card: rgba(220, 38, 38, 0.15);
+    --border-card-hover: rgba(220, 38, 38, 0.35);
+    --text-primary: #0f172a; /* Dark Navy Blue */
+    --text-secondary: #334155; /* Slate Blue */
+    --text-muted: #64748b; /* Muted Slate */
+    --shadow-card: 0 10px 30px -5px rgba(220, 38, 38, 0.05), 0 1px 3px rgba(220, 38, 38, 0.03);
+    --inner-glow: inset 0 0 16px rgba(220, 38, 38, 0.01);
+    --bg-nav: rgba(255, 255, 255, 0.85);
+    --border-nav: rgba(220, 38, 38, 0.1);
+  }
+
+  body {
+    background: var(--bg-app);
+    min-height: 100vh;
+    color: var(--text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Repeating semi-transparent cyber-grid blueprint pattern */
+.bg-cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: -5;
+}
+
+/* Floating background mesh glow orbs (Creates contrast for glassmorphism) */
+.bg-glow-orb-1 {
+  position: fixed;
+  top: 15%;
+  left: 5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.07) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: -10;
+  pointer-events: none;
+}
+
+.bg-glow-orb-2 {
+  position: fixed;
+  bottom: 10%;
+  right: 8%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.06) 0%, transparent 70%);
+  filter: blur(90px);
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* Radar alert pulsing beacon */
+.hud-beacon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #dc2626; /* primary red */
+  border-radius: 50%;
+  position: relative;
+}
+
+.hud-beacon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: inherit;
+  animation: beacon-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes beacon-ping {
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Custom Holographic Glassmorphic Card */
+.holographic-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card), var(--inner-glow);
+  border-radius: 1rem;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.holographic-card:hover {
+  border-color: var(--border-card-hover);
+  box-shadow: var(--shadow-card), inset 0 0 24px rgba(239, 68, 68, 0.07);
+}
+
+/* Tinder card scan animation line */
+@keyframes scan-line-movement {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scanning-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #dc2626, transparent);
+  box-shadow: 0 0 8px #ef4444;
+  animation: scan-line-movement 3.5s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* High-tech border brackets UI design element */
+.hud-corner-tl {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid rgba(239, 68, 68, 0.4);
+  border-left: 2px solid rgba(239, 68, 68, 0.4);
+  pointer-events: none;
+}
+
+.hud-corner-tr {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid rgba(239, 68, 68, 0.4);
+  border-right: 2px solid rgba(239, 68, 68, 0.4);
+  pointer-events: none;
+}
+
+.hud-corner-bl {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid rgba(239, 68, 68, 0.4);
+  border-left: 2px solid rgba(239, 68, 68, 0.4);
+  pointer-events: none;
+}
+
+.hud-corner-br {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid rgba(239, 68, 68, 0.4);
+  border-right: 2px solid rgba(239, 68, 68, 0.4);
+  pointer-events: none;
+}
+
+/* Red-White theme scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.45);
+}
+
+/* Custom Toast Keyframes & Animation */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
